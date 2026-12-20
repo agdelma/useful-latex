@@ -1,0 +1,224 @@
+\documentclass[10pt,tcolumn,aps,showpacs,prb,amsmath,amssymb,floatfix,superscriptaddress]{revtex4-2}
+
+\usepackage{hyperref}
+
+% for pretty printing LaTeX code
+\usepackage{xcolor}
+\usepackage{listings}
+\lstset
+{
+    language=[LaTeX]TeX,
+    breaklines=true,
+    basicstyle=\tt\small,
+    keywordstyle=\color[HTML]{0080ff},
+    identifierstyle=\color{blue},
+    commentstyle=\color{gray}, 
+    stringstyle=\ttfamily\color{red},
+    numbers=left,
+    numbersep=1.0ex,
+    numberstyle=\tiny\color{gray},
+}
+
+% Prevent all line breaks in inline equations.
+\binoppenalty=10000
+\relpenalty=10000
+
+% Fix \cal and \mathcal characters look (so it's not the same as \mathscr)
+\DeclareSymbolFont{usualmathcal}{OMS}{cmsy}{m}{n}
+\DeclareSymbolFontAlphabet{\mathcal}{usualmathcal}
+
+% -------------------------------------------------------------------------------   
+% Todo Notes
+% -------------------------------------------------------------------------------   
+\usepackage[color=orange!60,textsize=scriptsize]{todonotes}
+\setlength{\marginparwidth}{1.55cm}
+\newcommand{\tda}[1]{\todo{#1 --AD}}
+\newcommand{\tdah}[2]{\colorbox{orange!60}{#1}~\todo{#2 --AD}}
+\newcommand{\tdai}[1]{\todo[inline]{#1 --AD}}
+
+% -------------------------------------------------------------------------------   
+% Acronyms (Learned about this from Steve Johnston)
+% -------------------------------------------------------------------------------   
+\usepackage[acronym]{glossaries}
+%\makeglossaries
+\newacronym{1D}{1D}{one-dimensional}
+\newacronym{2D}{2D}{two-dimensional}
+\newacronym{3D}{3D}{three-dimensional}
+\newacronym{CDW}{CDW}{charge-density-wave}
+\newacronym{QMC}{QMC}{Quantum Monte Carlo}
+
+% -------------------------------------------------------------------------------   
+% OrcidID Link
+% -------------------------------------------------------------------------------   
+\usepackage{orcidlink}
+
+% -------------------------------------------------------------------------------   
+% SIUNITX
+% -------------------------------------------------------------------------------   
+\usepackage{siunitx}
+\DeclareSIUnit\angstrom{\text{\AA}}
+\sisetup{
+  per-mode=symbol,
+  range-units=repeat,
+  range-phrase=\text{ to },
+  separate-uncertainty-units = single,
+  list-separator = {, },
+  list-final-separator = {, and },
+  list-pair-separator = { and },
+  list-units=single,
+  uncertainty-mode = separate,
+  separate-uncertainty-units = single
+}
+
+% -------------------------------------------------------------------------------   
+% Tables
+% -------------------------------------------------------------------------------   
+\usepackage{booktabs}
+
+% this improves table legibility
+\AtBeginDocument{%
+\heavyrulewidth=.08em
+\lightrulewidth=.05em
+\cmidrulewidth=.03em
+\belowrulesep=.65ex
+\belowbottomsep=0pt
+\aboverulesep=.4ex
+\abovetopsep=0pt
+\cmidrulesep=\doublerulesep
+\cmidrulekern=.5em
+\defaultaddspace=.5em
+}
+
+% -------------------------------------------------------------------------------   
+% Curly r's see e.g. https://tex.stackexchange.com/a/552610
+% -------------------------------------------------------------------------------   
+\usepackage{tikz} %tikz is used to draw the glyphs
+\usetikzlibrary{arrows,scopes} %tikz libraries used to draw the glyphs
+
+\usepackage[papersize={145mm,45mm},left=0.1ex, right=0.1ex]{geometry} %change paper size, so it is easier to see the glyphs
+
+%defining script r (scalar)
+\newcommand{\rc}{%
+\resizebox{!}{1.25ex}{%
+    \begin{tikzpicture}[>=round cap]
+        \clip (0.09em,-0.05ex) rectangle (0.61em,0.81ex);
+        \draw [line width=.11ex, <->, rounded corners=0.13ex] (0.1em,0.1ex) .. controls (0.24em,0.4ex) .. (0.35em,0.8ex) .. controls (0.29em,0.725ex) .. (0.25em,0.6ex) .. controls (0.7em,0.8ex) and (0.08em,-0.4ex) .. (0.55em,0.25ex);
+    \end{tikzpicture}%
+}%
+}
+
+%defining bold script r (vector)
+\newcommand{\brc}{%
+\resizebox{!}{1.3ex}{%
+    \begin{tikzpicture}[>=round cap]
+        \clip (0.085em,-0.1ex) rectangle (0.61em,0.875ex);
+        \draw [line width=.2ex, <->, rounded corners=0.13ex] (0.1em,0.1ex) .. controls (0.24em,0.4ex) .. (0.35em,0.8ex) .. controls (0.29em,0.725ex) .. (0.25em,0.6ex) .. controls (0.7em,0.8ex) and (0.08em,-0.4ex) .. (0.55em,0.25ex);
+    \end{tikzpicture}%
+}%
+}
+
+%defining bold script r with a hat (unit vector)
+\newcommand{\hrc}{\hat{\brc}}
+
+
+% Can be deleted, for auto-generating text
+\usepackage{lipsum} 
+
+\NewDocumentCommand{\codeword}{v}{%
+\texttt{\textcolor{blue}{#1}}%
+}
+
+
+
+\begin{document}
+
+\title{Sample Title}
+
+\author{Adrian Del Maestro\orcidlink{0000-0001-9483-8258}}
+\affiliation{Department of Physics and Astronomy, University of Tennessee, Knoxville, TN 37996, USA}
+\affiliation{Institute for Advanced Materials and Manufacturing, University of Tennessee, Knoxville, Tennessee 37996, USA\looseness=-1}
+\affiliation{Min H. Kao Department of Electrical Engineering and Computer Science, University of Tennessee, Knoxville, TN 37996, USA}
+
+\date{\today}
+
+
+\begin{abstract}
+    \lipsum[1]
+\end{abstract}
+\maketitle
+
+% -------------------------------------------------------------------------------   
+\section{Todo Notes}
+\label{sec:Todo}
+% -------------------------------------------------------------------------------   
+
+Todonotes come in three different categories.  You can just add one \tda{such
+at this.} in the middle or end of a sentence. This can be done via:
+
+\begin{lstlisting}
+You can just add one \tda{such at this.} in the middle or end of a sentence. 
+\end{lstlisting}
+
+
+help?
+
+\tdai{Inline notes are also possible.  This is essential for figures.}
+
+\begin{lstlisting}
+\tdai{Inline notes are also possible.  This is essential for figures.}
+\end{lstlisting}
+
+\lipsum[2]
+
+Or you can also choose to \tdah{highlight}{A word that you wish to
+accentuate.} This can be quite useful during the editing phase of papers.
+
+\begin{lstlisting}
+Or you can also choose to \tdah{highlight}{A word that you wish to accentuate.} 
+\end{lstlisting}
+
+% -------------------------------------------------------------------------------   
+\section{Acronyms}
+\label{sec:Acronyms}
+% -------------------------------------------------------------------------------   
+
+Sometimes it can be useful to use acronyms in the text and have control on
+whether or not you want them expanded.  We can use the \codeword{glossaries}
+package to do this.  These acronyms can be defined in the header, e.g., 
+%
+\begin{lstlisting} 
+\newacronym{QMC}{QMC}{Quantum Monte Carlo}
+\end{lstlisting}
+%
+Then the first time we used it we can use \acrfull*{QMC} (\codeword{\acrfull*{QMC}}), which has the full name \acrlong*{QMC} (\codeword{\acrlong*{QMC}}) or can be abbreviated as \acrshort*{QMC} (\codeword{\acrshort*{QMC}}). Here the use of the asterisk \codeword{*} means that we don't link to any glossary.
+
+% -------------------------------------------------------------------------------   
+\section{Tables}
+\label{sec:Tables}
+% -------------------------------------------------------------------------------   
+For tables we used the \codeword{booktabs} package and a bunch of options.  The most important (for clarity) is \codeword{\arraystretch} which makes the line spacing better.
+
+\noindent
+\begin{table}[h!]
+\begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \setlength\tabcolsep{8pt}
+  \begin{tabular}{@{}llll@{}} 
+   \toprule
+   \textbf{Atom} & He & H$_2$ & N$_2$\\ 
+    \midrule
+    $d_{c}$ (\si{\angstrom})  & $300$ & $120$ & $35$  \\ 
+    $\theta\;\ $ (\si{\degree})  & $0.33$ & $0.83$ & $2.41$  \\
+    \bottomrule
+  \end{tabular}
+ % }
+\end{center}
+\caption{\label{tab:angle} Critical film thickness and contact angles for three
+    elements.  The surface tensions were taken to be: $\sigma_{He} \simeq
+    \SI{0.26}{\milli\newton\per\meter}$, $T=\SI{2.5}{\kelvin}$; $\sigma_{H_2}
+    \simeq \SI{2}{\milli\newton\per\meter}$, $T=\SI{20}{\kelvin}$; $\sigma_{N_2}
+\simeq \SI{10}{\milli\newton\per\meter}$,  $T=\SI{70}{\kelvin}$.}
+\end{table}
+%
+
+\end{document}
